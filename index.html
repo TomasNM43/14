@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentín 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff1493;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .image-container {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 500px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #btnSi {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+        }
+
+        #btnSi:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        #btnNo {
+            background: linear-gradient(135deg, #b0b0b0 0%, #808080 100%);
+            color: white;
+        }
+
+        #btnNo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(128, 128, 128, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            button {
+                font-size: 1.2rem;
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>¿Te gustaría ser mi San Valentín?</h1>
+    
+    <div class="image-container">
+        <img id="imagen" src="imagenes/pensando.png" alt="Pensando">
+    </div>
+
+    <div class="buttons-container">
+        <button id="btnSi">SIIIIIIII ACEPTO</button>
+        <button id="btnNo">NO</button>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+        const imagen = document.getElementById('imagen');
+        
+        let siScale = 1;
+        let noScale = 1;
+        let imagenScale = 1;
+        
+        btnNo.addEventListener('click', function() {
+            // Cambiar la imagen a no-permitir.png
+            imagen.src = 'imagenes/no-permitir.png';
+            
+            // El botón SÍ se agranda, el NO se achica, y la imagen crece
+            siScale += 0.2;
+            noScale -= 0.1;
+            imagenScale += 0.15;
+            
+            btnSi.style.transform = `scale(${siScale})`;
+            btnNo.style.transform = `scale(${noScale})`;
+            imagen.style.transform = `scale(${imagenScale})`;
+        });
+        
+        btnSi.addEventListener('click', function() {
+            // Cambiar a imagen de aceptado
+            imagen.src = 'imagenes/aceptado.png';
+            
+            // Resetear todo a la normalidad
+            siScale = 1;
+            noScale = 1;
+            imagenScale = 1;
+            
+            btnSi.style.transform = `scale(1)`;
+            btnNo.style.transform = `scale(1)`;
+            imagen.style.transform = `scale(1)`;
+            
+            // Cambiar el título
+            document.querySelector('h1').textContent = 'Tenemos una cita mi machacadito de membrillo 💕💕💕';
+            
+            // Ocultar los botones
+            document.querySelector('.buttons-container').style.display = 'none';
+            
+            // Enviar respuesta a la API
+            fetch('http://localhost:5000/api/respuesta', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ respuesta: 'si' })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Respuesta de la API:', data);
+            })
+            .catch(error => {
+                console.error('Error al conectar con la API:', error);
+            });
+        });
+    </script>
+</body>
+</html>
