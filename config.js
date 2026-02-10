@@ -9,7 +9,7 @@ const config = {
     production: {
         // Esta variable será reemplazada por Vercel durante el build
         // Configura VITE_API_URL en las variables de entorno de Vercel
-        apiUrl: process.env.VITE_API_URL || 'PLACEHOLDER_API_URL'
+        apiUrl: 'PLACEHOLDER_API_URL'
     }
 };
 
