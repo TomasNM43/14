@@ -117,6 +117,9 @@
         <button id="btnNo">NO</button>
     </div>
 
+    <!-- Cargar configuración del entorno -->
+    <script src="config.js"></script>
+    
     <script>
         const btnSi = document.getElementById('btnSi');
         const btnNo = document.getElementById('btnNo');
@@ -160,7 +163,8 @@
             document.querySelector('.buttons-container').style.display = 'none';
             
             // Enviar respuesta a la API
-            fetch('http://localhost:5000/api/respuesta', {
+            const apiUrl = window.APP_CONFIG ? window.APP_CONFIG.apiUrl : 'http://localhost:5000';
+            fetch(`${apiUrl}/api/respuesta`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
